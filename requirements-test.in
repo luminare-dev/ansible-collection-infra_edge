@@ -7,7 +7,7 @@
 # the roles use (community.docker, ansible.posix, ...), pinned and hashed with it.
 -c requirements-dev.txt
 ansible==14.6.0
-ansible-core==2.21.6
+ansible-core==2.21.7
 ansible-lint==26.11.0
 molecule==26.11.0
 molecule-plugins[docker]==26.11.0
