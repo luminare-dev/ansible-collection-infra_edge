@@ -12,15 +12,14 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
     cooldown:
       default-days: 7
     commit-message:
       prefix: ci
       include: scope
     labels: [dependencies]
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
     groups:
       actions:
         patterns: ["*"]
@@ -32,15 +31,14 @@ updates:
   - package-ecosystem: pip
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
     cooldown:
       default-days: 7
     commit-message:
       prefix: build
       include: scope
     labels: [dependencies]
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
     groups:
       dev-tools:
         patterns: ["*"]
@@ -52,15 +50,14 @@ updates:
   - package-ecosystem: docker
     directory: /.config/molecule
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
     cooldown:
       default-days: 7
     commit-message:
       prefix: test
       include: scope
     labels: [dependencies]
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
     ignore:
       # 24.04 looks like a version, so Dependabot would also offer 24.10, 26.04 and later.
       - dependency-name: ubuntu
