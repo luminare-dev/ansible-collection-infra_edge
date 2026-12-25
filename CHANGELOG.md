@@ -8,6 +8,13 @@ the Conventional Commit titles of the merged pull requests; do not edit entries 
 <!-- release-please inserts each new release above the first line that starts with "## ["
      (or "## " and a digit). Keep the "Origin" entry below as the last entry of this file. -->
 
+## [0.2.2](https://github.com/luminare-dev/ansible-collection-infra_edge/compare/v0.2.1...v0.2.2) (2026-12-25)
+
+
+### Fixed
+
+* refresh the apt cache when the package lists are missing ([#36](https://github.com/luminare-dev/ansible-collection-infra_edge/issues/36)) ([a02e221](https://github.com/luminare-dev/ansible-collection-infra_edge/commit/a02e221511863d6c91791f85592294e69bd32a02)), closes [#14](https://github.com/luminare-dev/ansible-collection-infra_edge/issues/14)
+
 ## [0.2.1](https://github.com/luminare-dev/ansible-collection-infra_edge/compare/v0.2.0...v0.2.1) (2026-10-22)
 
 
