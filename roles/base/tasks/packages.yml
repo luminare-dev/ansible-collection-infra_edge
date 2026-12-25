@@ -1,3 +1,11 @@
+# apt trusts the cache for an hour after /var/lib/apt/lists last changed, also when an image
+# emptied it minutes ago; without any package lists the cache is refreshed regardless.
+- name: Look for downloaded apt package lists
+  ansible.builtin.find:
+    paths: /var/lib/apt/lists
+    patterns: "*_Packages*"
+  register: base_apt_lists
+
 # The fail2ban jail bans with the nftables actions, which call nft, so fail2ban needs nftables
 # also when base_firewall_enabled is false (fail2ban itself only recommends nftables or iptables).
 - name: Install the base packages
@@ -10,7 +18,7 @@
          + (['qemu-guest-agent'] if base_qemu_guest_agent else []) }}
     state: present
     update_cache: true
-    cache_valid_time: 3600
+    cache_valid_time: "{{ 3600 if base_apt_lists.matched > 0 else 0 }}"
 
 # A freshly installed dbus package does not start the system bus; timedatectl and hostnamectl
 # need it. On a booted server it already runs.
