@@ -2,13 +2,22 @@
 # package method installs /usr/bin/restic without the recommended packages (fuse and the HTML
 # documentation). The binary method installs /usr/local/bin/restic and leaves the package alone.
 
+# apt trusts the cache for an hour after /var/lib/apt/lists last changed, also when an image
+# emptied it minutes ago; without any package lists the cache is refreshed regardless.
+- name: Look for downloaded apt package lists
+  ansible.builtin.find:
+    paths: /var/lib/apt/lists
+    patterns: "*_Packages*"
+  register: restic_backup_apt_lists
+  when: restic_backup_install_method == 'package'
+
 - name: Install the restic package of the distribution
   ansible.builtin.apt:
     name: "{{ restic_backup_package }}"
     state: present
     install_recommends: false
     update_cache: true
-    cache_valid_time: 3600
+    cache_valid_time: "{{ 3600 if restic_backup_apt_lists.matched > 0 else 0 }}"
   when: restic_backup_install_method == 'package'
 
 - name: Install the pinned upstream release

@@ -1,10 +1,18 @@
 # nginx from the distribution: 1.26 on Debian 13, 1.24 on Ubuntu 24.04. The stream module is a
 # separate package that enables itself in /etc/nginx/modules-enabled.
 
+# apt trusts the cache for an hour after /var/lib/apt/lists last changed, also when an image
+# emptied it minutes ago; without any package lists the cache is refreshed regardless.
+- name: Look for downloaded apt package lists
+  ansible.builtin.find:
+    paths: /var/lib/apt/lists
+    patterns: "*_Packages*"
+  register: nginx_apt_lists
+
 - name: Install the nginx package
   ansible.builtin.apt:
     name: >-
       {{ [nginx_package] + ([nginx_stream_package] if nginx_stream_enabled else []) }}
     state: present
     update_cache: true
-    cache_valid_time: 3600
+    cache_valid_time: "{{ 3600 if nginx_apt_lists.matched > 0 else 0 }}"
